@@ -162,7 +162,7 @@ export default function SearchResults() {
             <p className="mt-4 text-sm leading-6 text-muted-foreground">{selected.detail}</p>
             <div className="mt-4 flex justify-between border-y border-border py-4"><span className="text-sm text-muted-foreground">Indicative starting price</span><strong className="text-xl">₹{selected.price.toLocaleString('en-IN')}</strong></div>
             <div className="mt-4 rounded-xl bg-muted p-4 text-sm leading-6 text-muted-foreground">Demo only. Live schedules, availability, final fares, seat selection, payment and ticket confirmation are not connected. No reservation will be made.</div>
-            <Button className="mt-5 w-full" onClick={() => setSelected(null)}>Got it</Button>
+            <Button asChild className="mt-5 w-full"><Link to={"/checkout?category=" + encodeURIComponent(selected.category) + "&title=" + encodeURIComponent(selected.title) + "&price=" + selected.price}>Continue to checkout <ApperIcon name="ArrowRight" size={16} className="ml-2" /></Link></Button>
           </section>
         </div>
       )}

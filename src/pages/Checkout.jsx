@@ -108,7 +108,7 @@ export default function Checkout() {
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
                     <div className="sm:col-span-2">
                       <Label htmlFor="guest-name">Full name *</Label>
-                      <Input id="guest-name" value={name} onChange={(event) => setName(event.target.value)} placeholder="As shown on your ID" className="mt-2 h-11" />
+                      <Input id="guest-name" value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Arun Kumar" className="mt-2 h-11" />
                     </div>
                     <div>
                       <Label htmlFor="guest-email">Email address *</Label>
@@ -116,7 +116,7 @@ export default function Checkout() {
                     </div>
                     <div>
                       <Label htmlFor="guest-phone">Mobile number *</Label>
-                      <Input id="guest-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="10-digit mobile number" className="mt-2 h-11" />
+                      <Input id="guest-phone" type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+91 98765 43210" className="mt-2 h-11" />
                     </div>
                   </div>
                 </section>
@@ -181,7 +181,7 @@ export default function Checkout() {
                   <div className="flex justify-between gap-4 border-b border-border pb-3"><span className="text-muted-foreground">Selected seats</span><strong className="text-right">{selectedSeats.join(', ')}</strong></div>
                   <div className="flex justify-between gap-4"><span className="text-muted-foreground">Payment preference</span><strong className="text-right uppercase">{paymentMethod}</strong></div>
                 </div>
-                <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm leading-6">
+                <div className="mt-6 rounded-xl border border-border bg-muted p-4 text-sm leading-6">
                   <strong>Demo checkout notice</strong>
                   <p className="mt-1 text-muted-foreground">The payment step is a visual demonstration. It will not open a payment gateway, charge you, reserve seats or issue a ticket.</p>
                 </div>
