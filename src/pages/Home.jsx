@@ -327,7 +327,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 text-sm sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <a href="/" className="brand-mark text-lg font-bold">ticket<span className="text-primary">hub</span><span className="text-highlight">.</span></a>
           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} TicketHub. Built for journeys across India.</p>
-          <div className="flex gap-5 text-xs text-muted-foreground"><a href="#how-it-works" className="hover:text-foreground">How it works</a><a href="#categories" className="hover:text-foreground">Categories</a><button onClick={() => toast.info('Support contact will be added before launch.')} className="hover:text-foreground">Help & support</button></div>
+          <div className="flex flex-wrap gap-5 text-xs text-muted-foreground"><a href="#how-it-works" className="hover:text-foreground">How it works</a><a href="#categories" className="hover:text-foreground">Categories</a><Link to="/integrations" className="hover:text-foreground">Partner integrations</Link><button onClick={() => toast.info('Support contact will be added before launch.')} className="hover:text-foreground">Help & support</button></div>
         </div>
       </footer>
 
