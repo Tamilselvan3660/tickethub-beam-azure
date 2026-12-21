@@ -8,10 +8,10 @@
  */
 
 export const APP_CONFIG = {
-  name: 'MyApp',
-  tagline: 'Your app tagline here',
-  emoji: '🚀',
-  icon: 'Box',
+  name: 'TicketHub',
+  tagline: 'Every journey. Every experience. One ticket hub.',
+  emoji: '🎟️',
+  icon: 'Ticket',
 
   defaultTheme: 'system',
   defaultLoginRoute: '/login',
@@ -27,9 +27,11 @@ export const AUTH_PROFILES = null;
  * Fallback auth copy when AUTH_PROFILES is null or URL profile doesn't match.
  */
 export const GENERIC_AUTH = {
-  loginTitle: 'Welcome back',
-  signupTitle: 'Create account',
-  loginDescription: null,
-  signupDescription: null,
-  redirectAfterAuth: '/dashboard',
+  enabled: true,
+  allowSignup: true,
+  loginTitle: 'Welcome back to TicketHub',
+  signupTitle: 'Create your TicketHub account',
+  loginDescription: 'Sign in to keep your travel and entertainment plans together.',
+  signupDescription: 'Create one account for every journey and experience.',
+  redirectAfterAuth: '/account',
 };

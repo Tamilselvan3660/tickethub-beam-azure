@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useAuth } from '@/layouts/RootLayout';
 import ApperIcon from '@/components/ApperIcon';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -36,6 +38,7 @@ export const nav = {
 };
 
 export default function Home() {
+  const { user } = useAuth();
   const [activeCategory, setActiveCategory] = useState('Flights');
   const [origin, setOrigin] = useState('Chennai');
   const [destination, setDestination] = useState('Mumbai');
@@ -85,15 +88,28 @@ export default function Home() {
             <a className="transition hover:text-primary" href="#categories">Categories</a>
           </nav>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" className="hidden gap-2 sm:inline-flex" onClick={() => toast.info('Your bookings area will be available after account setup.')}>
-              <ApperIcon name="TicketCheck" size={17} />
-              My bookings
+            <Button asChild variant="ghost" className="hidden gap-2 sm:inline-flex">
+              <Link to={user ? '/my-bookings' : '/login?redirect=/my-bookings'}>
+                <ApperIcon name="TicketCheck" size={17} />
+                My bookings
+              </Link>
             </Button>
-            <Button className="gap-2 rounded-full px-4" onClick={() => toast.info('Account sign-in will be enabled in the next setup phase.')}>
-              <ApperIcon name="UserRound" size={17} />
-              <span className="hidden sm:inline">Sign in</span>
-              <span className="sm:hidden">Account</span>
-            </Button>
+            {user ? (
+              <Button asChild className="gap-2 rounded-full px-4">
+                <Link to="/account">
+                  <ApperIcon name="UserRound" size={17} />
+                  <span>My account</span>
+                </Link>
+              </Button>
+            ) : (
+              <Button asChild className="gap-2 rounded-full px-4">
+                <Link to="/login">
+                  <ApperIcon name="UserRound" size={17} />
+                  <span className="hidden sm:inline">Sign in</span>
+                  <span className="sm:hidden">Account</span>
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       </header>
@@ -294,7 +310,9 @@ export default function Home() {
             <h2 className="mt-3 max-w-xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Make room for more of what you love.</h2>
             <p className="mt-3 max-w-xl text-sm leading-6 text-background/65">TicketHub is being built to bring travel and entertainment booking into one easy experience.</p>
           </div>
-          <Button onClick={() => toast.info('Account creation will be enabled when authentication is configured.')} className="h-12 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90">Get started <ApperIcon name="ArrowRight" size={17} className="ml-2" /></Button>
+          <Button asChild className="h-12 rounded-full bg-primary px-6 text-primary-foreground hover:bg-primary/90">
+            <Link to={user ? '/account' : '/signup'}>Get started <ApperIcon name="ArrowRight" size={17} className="ml-2" /></Link>
+          </Button>
         </div>
       </section>
 
