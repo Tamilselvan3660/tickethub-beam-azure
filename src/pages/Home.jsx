@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/layouts/RootLayout';
 import ApperIcon from '@/components/ApperIcon';
 import { Button } from '@/components/ui/button';
@@ -39,6 +39,7 @@ export const nav = {
 
 export default function Home() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState('Flights');
   const [origin, setOrigin] = useState('Chennai');
   const [destination, setDestination] = useState('Mumbai');
@@ -63,9 +64,15 @@ export default function Home() {
       toast.error('Add both your starting point and destination.');
       return;
     }
-    toast.success('Search preferences applied', {
-      description: 'These are sample listings. Live schedules and fares will appear after provider integration.'
-    });
+    const params = new URLSearchParams({ category: activeCategory });
+    if (activeCategory === 'Flights' || activeCategory === 'Trains' || activeCategory === 'Buses') {
+      params.set('from', origin.trim());
+      params.set('to', destination.trim());
+    } else if (searchText.trim()) {
+      params.set('q', searchText.trim());
+    }
+    if (travelDate) params.set('date', travelDate);
+    navigate('/search?' + params.toString());
   }
 
   function openListing(item) {
