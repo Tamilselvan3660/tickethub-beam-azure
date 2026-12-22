@@ -37,7 +37,7 @@ export default function MyBookings() {
             <span className="grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground"><ApperIcon name="Ticket" size={19} /></span>
             <span className="font-heading text-lg font-bold">ticket<span className="text-primary">hub</span><span className="text-highlight">.</span></span>
           </Link>
-          <Button asChild variant="ghost" size="sm"><Link to="/account"><ApperIcon name="UserRound" size={16} className="mr-2" />My account</Link></Button>
+          <div className="flex items-center gap-1"><Button asChild variant="ghost" size="sm"><Link to="/admin-console"><ApperIcon name="LayoutDashboard" size={16} className="mr-1.5" />Admin</Link></Button><Button asChild variant="ghost" size="sm"><Link to="/account"><ApperIcon name="UserRound" size={16} className="mr-2" />My account</Link></Button></div>
         </div>
       </header>
       <section className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
