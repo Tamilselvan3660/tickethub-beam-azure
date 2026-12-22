@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import ApperIcon from '@/components/ApperIcon';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -18,6 +18,7 @@ const occupiedSeats = ['A2', 'B3', 'C1'];
 
 export default function Checkout() {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const category = params.get('category') || 'Flights';
   const title = params.get('title') || 'TicketHub sample booking';
   const basePrice = Math.max(0, Number(params.get('price')) || 499);
@@ -62,7 +63,28 @@ export default function Checkout() {
   }
 
   function demoPayment() {
-    toast.info('Demo checkout only. No payment was initiated and no ticket was booked.');
+    const reference = 'TH-DEMO-' + Date.now().toString(36).toUpperCase();
+    const booking = {
+      reference,
+      title,
+      category,
+      passengerName: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      seats: selectedSeats,
+      paymentMethod,
+      total,
+      status: 'demo',
+      createdAt: new Date().toISOString()
+    };
+    try {
+      const existing = JSON.parse(window.localStorage.getItem('tickethub_demo_bookings_v1') || '[]');
+      const records = Array.isArray(existing) ? existing : [];
+      window.localStorage.setItem('tickethub_demo_bookings_v1', JSON.stringify([booking, ...records].slice(0, 50)));
+      navigate('/booking-confirmation?ref=' + encodeURIComponent(reference) + '&title=' + encodeURIComponent(title) + '&category=' + encodeURIComponent(category));
+    } catch {
+      toast.error('Unable to save this demo booking in this browser.');
+    }
   }
 
   return (
